@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: #000;
+            color: #0f0;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        .container {
+            max-width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100vh;
+            display: none;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: glitch 0.3s ease-in;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100%;
+            font-size: 20px;
+            color: #0f0;
+            animation: matrix-fall linear infinite;
+            opacity: 0.3;
+            text-shadow: 0 0 8px #0f0;
+        }
+
+        @keyframes matrix-fall {
+            to { top: 100%; }
+        }
+
+        /* Scanlines */
+        .scanlines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Glitch overlay */
+        .glitch-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03),
+                rgba(0, 255, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 5;
+            animation: glitch-scan 8s linear infinite;
+        }
+
+        @keyframes glitch-scan {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(100%); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 40px;
+            text-align: center;
+            max-width: 900px;
+            border: 2px solid #0f0;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5), inset 0 0 30px rgba(0, 255, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0f0;
+            text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 30px #0f0;
+            animation: flicker 3s infinite alternate;
+            letter-spacing: 5px;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            41.99% { opacity: 1; }
+            42% { opacity: 0.8; }
+            43% { opacity: 1; }
+            45.99% { opacity: 1; }
+            46% { opacity: 0.6; }
+            46.5% { opacity: 1; }
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #0f0;
+            text-shadow: 0 0 10px #0f0;
+            border-bottom: 2px solid #0f0;
+            padding-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #0f0;
+            text-shadow: 0 0 8px #0f0;
+        }
+
+        p, li {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #0f0;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #0f0;
+            margin-bottom: 40px;
+            animation: typing 2s steps(40);
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #0f0;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .profile-section {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px solid #0f0;
+            border-radius: 0;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 700px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.1);
+            text-align: left;
+        }
+
+        .profile-item {
+            margin: 15px 0;
+            font-size: 1.1em;
+            padding-left: 20px;
+            border-left: 3px solid #0f0;
+        }
+
+        .profile-label {
+            color: #0f0;
+            font-weight: bold;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px solid #0f0;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comparison-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+            animation: scan-card 3s linear infinite;
+        }
+
+        @keyframes scan-card {
+            to { left: 100%; }
+        }
+
+        .comparison-card:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .concept-box {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px solid #0f0;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: left;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 255, 0, 0.05);
+            border-left: 4px solid #0f0;
+            transition: all 0.3s ease;
+        }
+
+        li:hover {
+            background: rgba(0, 255, 0, 0.1);
+            padding-left: 25px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+        }
+
+        li::before {
+            content: '> ';
+            color: #0f0;
+            font-weight: bold;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px solid #0f0;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 255, 0, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .profile-image-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid #0f0;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+            object-fit: cover;
+            animation: profile-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes profile-glow {
+            from { box-shadow: 0 0 20px rgba(0, 255, 0, 0.4); }
+            to { box-shadow: 0 0 40px rgba(0, 255, 0, 0.8); }
+        }
+
+        .slide-image-container {
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .slide-image {
+            max-width: 80%;
+            max-height: 500px;
+            border: 3px solid #0f0;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+            object-fit: contain;
+        }
+
+        /* Full Image Slide Styles */
+        .full-image-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .full-image {
+            width: 95%;
+            height: auto;
+            max-height: 95vh;
+            border: 3px solid #0f0;
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.7);
+            object-fit: contain;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 50%;
+            transform: translateX(50%);
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            background: #000;
+            border: 2px solid #0f0;
+            color: #0f0;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: bold;
+            cursor: crosshair;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+            text-shadow: 0 0 5px #0f0;
+        }
+
+        button:hover:not(:disabled) {
+            background: #0f0;
+            color: #000;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+        }
+
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #000;
+            padding: 10px 20px;
+            border: 2px solid #0f0;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+            text-shadow: 0 0 5px #0f0;
+        }
+
+        .terminal-prompt {
+            color: #0f0;
+            margin-right: 10px;
+        }
+
+        /* Hacker text effect */
+        .hack-text {
+            display: inline-block;
+            animation: hack-glitch 0.5s infinite;
+        }
+
+        @keyframes hack-glitch {
+            0% { text-shadow: 0 0 10px #0f0; }
+            25% { text-shadow: -2px 0 10px #0f0; }
+            50% { text-shadow: 2px 0 10px #0f0; }
+            75% { text-shadow: 0 2px 10px #0f0; }
+            100% { text-shadow: 0 0 10px #0f0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            h3 {
+                font-size: 1.3em;
+            }
+
+            p, li {
+                font-size: 1.1em;
+            }
+
+            .subtitle {
+                font-size: 1.5em;
+            }
+
+            .content {
+                padding: 30px;
+                max-width: 800px;
+            }
+
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+                letter-spacing: 3px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+                letter-spacing: 2px;
+            }
+
+            h3 {
+                font-size: 1.2em;
+            }
+
+            p, li {
+                font-size: 1em;
+            }
+
+            .subtitle {
+                font-size: 1.2em;
+                white-space: normal;
+                border-right: none;
+                animation: none;
+            }
+
+            .content {
+                padding: 20px;
+                max-width: 95%;
+            }
+
+            .profile-section {
+                padding: 20px;
+            }
+
+            .profile-item {
+                font-size: 1em;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .slide-image {
+                max-width: 95%;
+                max-height: 400px;
+            }
+
+            .full-image {
+                width: 98%;
+                max-height: 90vh;
+            }
+
+            .full-image-container {
+                padding: 10px;
+            }
+
+            button {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+
+            .navigation {
+                bottom: 20px;
+                gap: 10px;
+            }
+
+            .slide-counter {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+
+            .concept-box {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+                letter-spacing: 2px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+                letter-spacing: 1px;
+            }
+
+            h3 {
+                font-size: 1.1em;
+            }
+
+            p, li {
+                font-size: 0.9em;
+                line-height: 1.6;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .content {
+                padding: 15px;
+                border: 1px solid #0f0;
+            }
+
+            .profile-section {
+                padding: 15px;
+            }
+
+            .profile-item {
+                font-size: 0.9em;
+                padding-left: 15px;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .slide-image {
+                max-width: 100%;
+                max-height: 350px;
+            }
+
+            .full-image {
+                width: 100%;
+                max-height: 85vh;
+            }
+
+            button {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .navigation {
+                bottom: 15px;
+                gap: 8px;
+            }
+
+            .slide-counter {
+                top: 10px;
+                left: 10px;
+                padding: 6px 12px;
+                font-size: 0.8em;
+            }
+
+            .terminal-prompt {
+                display: none;
+            }
+
+            .concept-box {
+                padding: 15px;
+            }
+
+            .contact-item {
+                padding: 12px 15px;
+                font-size: 1em;
+            }
+
+            li {
+                padding: 12px;
+            }
+
+            .matrix-column {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+
+            .content {
+                padding: 10px;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            button {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-counter">
+        <span class="terminal-prompt">root@cyber:~$</span>
+        <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+    </div>
+
+    <div class="container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="matrix-bg" id="matrix1"></div>
+            <div class="scanlines"></div>
+            <div class="glitch-overlay"></div>
+            <div class="content">
+                <h1 class="hack-text">Cyber Security</h1>
+                <p class="subtitle">Protect the future , secure the digital world</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Profile -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix2"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <div class="profile-image-container">
+                    <img src="./WhatsApp Image 2025-10-16 at 00.11.47_7296ba41.jpg" alt="Muhammed Mahmoud" class="profile-image">
+                </div>
+                <h2>Muhammed Mahmoud</h2>
+                <div class="profile-section">
+                    <div class="profile-item">
+                        <span class="profile-label">Education:</span><br>
+                        Faculty of Computer science, Benha National University (2022-2026)
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Team:</span><br>
+                        Head – Cybersecurity
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Experience:</span><br>
+                        Cybersecurity Engineer @Terra Tech<br>
+                        Google Cybersecurity Scholarship, CTF Player "pico, world wide, aswan"
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Courses:</span><br>
+                        Security+, HCIA-Sec, eJPTv2, GWAPT Prep
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: InfoSec vs CyberSec -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix3"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h2>Information Security vs Cyber Security</h2>
+                <div class="slide-image-container">
+                    <img src="./WhatsApp Image 2025-10-16 at 00.20.39_66f2370c.jpg" alt="Information Security vs Cyber Security" class="slide-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Hackers Perception -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix4"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h2>How people see hackers</h2>
+                <div class="slide-image-container">
+                    <img src="./WhatsApp Image 2025-10-16 at 00.21.20_144acd20.jpg" alt="How people see hackers" class="slide-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: How hackers actually look -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix5"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h2>How they actually look</h2>
+                <div class="slide-image-container">
+                    <img src="./WhatsApp Image 2025-10-16 at 00.21.45_0abbea37.jpg" alt="How hackers actually look" class="slide-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: CIA vs DDA -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix6"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h2>CIA triad vs DDA triad</h2>
+                <div class="slide-image-container">
+                    <img src="./WhatsApp Image 2025-10-16 at 00.22.25_ee7b3f87.jpg" alt="CIA triad vs DDA triad" class="slide-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: General Concepts -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix7"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h2>General Concepts</h2>
+                <div class="concept-box">
+                    <h3>How vulnerability, threat, exploit are related</h3>
+                    <p><strong>Vulnerability:</strong> A weakness in the system</p>
+                    <p><strong>Threat:</strong> Potential to exploit the vulnerability</p>
+                    <p><strong>Exploit:</strong> Tool or method used to take advantage of the vulnerability</p>
+                </div>
+                <div class="concept-box">
+                    <h3>Who are attackers and what motivates them</h3>
+                    <p>Financial gain • Espionage • Revenge • Technical challenge • Ideology</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Full Image Slide -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix8"></div>
+            <div class="scanlines"></div>
+            <div class="full-image-container">
+                <img src="./WhatsApp Image 2025-10-16 at 00.24.51_086c63e6.jpg" alt="Cyber Security Diagram" class="full-image">
+            </div>
+        </div>
+
+        <!-- Slide 9: Best Practices -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix9"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h2>Practice of cyber security:</h2>
+                <ul>
+                    <li>Strong password not like "123456789 or your number"</li>
+                    <li>2FA (Two-Factor Authentication)</li>
+                    <li>Backup</li>
+                    <li>Updates</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Thank You -->
+        <div class="slide">
+            <div class="matrix-bg" id="matrix10"></div>
+            <div class="scanlines"></div>
+            <div class="content">
+                <h1>Thanks!</h1>
+                <h3>Do you have any questions?</h3>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span class="terminal-prompt">Email:</span> harryyte523@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <span class="terminal-prompt">Phone:</span> +20 1006595565
+                    </div>
+                    <div class="contact-item">
+                        <span class="terminal-prompt">LinkedIn:</span> https://www.linkedin.com/in/muhammed-mahmoud-470903255/
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">◄ PREV</button>
+        <button id="nextBtn" onclick="changeSlide(1)">NEXT ►</button>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        function createMatrixRain(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const columns = Math.floor(window.innerWidth / 20);
+            
+            for (let i = 0; i < columns; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = (i * 20) + 'px';
+                column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                column.style.animationDelay = (Math.random() * 2) + 's';
+                
+                let text = '';
+                for (let j = 0; j < 20; j++) {
+                    text += chars[Math.floor(Math.random() * chars.length)] + '<br>';
+                }
+                column.innerHTML = text;
+                container.appendChild(column);
+            }
+        }
+
+        // Create matrix for all slides
+        for (let i = 1; i <= 10; i++) {
+            createMatrixRain('matrix' + i);
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                if (currentSlide < totalSlides - 1) changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) changeSlide(-1);
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
